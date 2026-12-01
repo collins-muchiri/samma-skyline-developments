@@ -1,14 +1,15 @@
 /*
-  Configure these values from your Supabase project:
-  Project Settings -> API -> Project URL and anon/public key.
-  Never place a service_role key in browser code.
+  Supabase project connection — public (publishable) credentials only.
+  Safe for browser code. Never place a service_role key in this file.
+  Static site, no build step: local dev, preview and production share
+  these values. Project: samma-skyline (eu-central-1).
 
   Contact channels (optional): when set, WhatsApp and call buttons
   appear on property pages. Use international format, digits only.
 */
 window.SAMMA_CONFIG = {
-  supabaseUrl: "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE",
-  supabaseAnonKey: "PASTE_YOUR_SUPABASE_ANON_PUBLIC_KEY_HERE",
+  supabaseUrl: "https://qxqqutcthmzmzcjohwjy.supabase.co",
+  supabaseAnonKey: "sb_publishable_4UTtEaEgaax3aYJg6lCg0Q_nrdVHUEa",
   whatsappNumber: "",
   phoneNumber: ""
 };
