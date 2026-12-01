@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Admin Workspace | Samma Skyline</title><link rel="icon" type="image/jpeg" href="assets/images/logo.jpg"><style>
+:root{--navy:#0B1F3A;--navy2:#132a4d;--gold:#C9A227;--gold2:#e3bc4b;--ink:#1c2430;--muted:#5c6b80;--line:#e5e9f0;--bg:#f4f6fa;--card:#fff;--ok:#2e7d32;--warn:#a3690a;--bad:#b3261e;--info:#3b5bdb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.2}h1{font-size:1.5rem}h2{font-size:1.05rem}h3{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+button{font:inherit;cursor:pointer}a{color:inherit}
+.eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin:0 0 6px}
+.muted{color:var(--muted);font-size:.85rem}
+/* login */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 60%,#1d3a63 100%)}
+.login-card{background:var(--card);border-radius:14px;padding:34px 30px;max-width:400px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.login-logo{width:52px;height:52px;border-radius:8px;object-fit:cover;margin-bottom:14px}
+.login-card label{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin:14px 0 0}
+.login-card input{width:100%;margin-top:5px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.alert{background:#fdecea;color:var(--bad);border:1px solid #f5c6c0;border-radius:8px;padding:10px 12px;font-size:.83rem;margin-top:14px}
+.note{font-size:.74rem;color:var(--muted);margin-top:16px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:8px;padding:10px 16px;font-weight:700;font-size:.85rem;background:var(--navy);color:#fff;min-height:44px}
+.btn.gold{background:var(--gold);color:#201a05}.btn.gold:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.06)}
+/* topbar */
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;background:var(--navy);color:#fff;flex-wrap:wrap}
+.tb-brand{display:flex;align-items:center;gap:10px}
+.tb-brand img{width:38px;height:38px;border-radius:6px;object-fit:cover}
+.tb-brand span b{display:block;font-size:.85rem;letter-spacing:.08em}
+.tb-brand small{font-size:.62rem;letter-spacing:.18em;color:var(--gold)}
+.tb-actions{display:flex;gap:8px;flex-wrap:wrap}
+.tbtn{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:8px;padding:8px 13px;font-size:.78rem;font-weight:600;min-height:40px;text-decoration:none}
+.tbtn:hover{background:rgba(255,255,255,.1)}
+.tbtn.danger{border-color:#e08a80;color:#ffd9d3}
+.notice{background:#fff8e6;border-bottom:1px solid #f0e2b8;color:#6b5410;font-size:.8rem;padding:9px 22px}
+/* layout */
+.wrap{max-width:1180px;margin:0 auto;padding:22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.kpi span{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.kpi b{font-size:1.55rem;color:var(--navy)}
+.kpi small{font-size:.74rem;color:var(--muted)}
+.kpi.warn{border-left-color:var(--warn)}.kpi.warn b{color:var(--warn)}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.panel.wide{margin-bottom:18px}
+.ph{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.ph-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ph-actions input[type=search]{padding:9px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;min-width:210px}
+.pill{background:#eef2f8;color:var(--muted);border-radius:999px;padding:4px 11px;font-size:.72rem;font-weight:700;white-space:nowrap}
+/* charts */
+.bar-row{display:grid;grid-template-columns:96px 1fr 40px;gap:10px;align-items:center;margin:7px 0}
+.bar-label{font-size:.76rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{background:#eef2f8;border-radius:5px;height:14px;overflow:hidden}
+.bar-fill{height:100%;background:var(--navy);border-radius:5px}
+.bar-fill.gold{background:var(--gold)}
+.bar-val{font-size:.76rem;text-align:right}
+.stackbar{display:flex;height:16px;border-radius:6px;overflow:hidden;background:#eef2f8;margin-bottom:8px}
+.stackbar div{min-width:2px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.74rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+/* actions */
+.action{margin:0 0 8px;padding:10px 12px;border-radius:8px;font-size:.82rem;border:1px solid var(--line);background:#fbfcfe}
+.action.warn{border-color:#f0dcae;background:#fff8e6;color:#6b5410}
+.action.bad{border-color:#f5c6c0;background:#fdecea;color:var(--bad)}
+.action.ok{border-color:#cde7cf;background:#eef8ef;color:var(--ok)}
+.inbox{margin-top:12px;max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.inbox::-webkit-scrollbar,.table-wrap::-webkit-scrollbar{width:8px;height:8px}
+.inbox::-webkit-scrollbar-thumb,.table-wrap::-webkit-scrollbar-thumb{background:#c6cfdb;border-radius:4px}
+.enq{border:1px solid var(--line);border-radius:10px;padding:12px}
+.enq small{color:var(--muted)}
+.enq p{margin:6px 0;font-size:.83rem}
+.enq-actions{display:flex;gap:8px;margin-top:8px}
+.enq-actions button,.tactions button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 11px;font-size:.75rem;font-weight:700;color:var(--navy);min-height:36px}
+.enq-actions button:hover,.tactions button:hover{background:#eef2f8}
+/* tables */
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:520px}
+.table-wrap.tall{max-height:400px}
+.table-wrap table{width:100%;border-collapse:collapse;min-width:640px;font-size:.83rem}
+th{position:sticky;top:0;background:#f7f9fc;text-align:left;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fafbfd}
+.tlist{display:flex;align-items:center;gap:10px;min-width:200px}
+.tlist img{width:46px;height:34px;object-fit:cover;border-radius:5px}
+.tlist b{display:block;font-size:.83rem}
+.tlist small{color:var(--muted);font-size:.74rem}
+.tag{border-radius:999px;padding:3px 10px;font-size:.7rem;font-weight:700;white-space:nowrap}
+.tag.sale{background:#e8eff7;color:var(--navy)}
+.tag.rent{background:#f5ecd4;color:#7a5d0a}
+.star{border:0;background:none;font-size:1.15rem;color:#c3ccd9}
+.star.on{color:var(--gold)}
+.tactions{white-space:nowrap}
+.tactions .del{color:var(--bad)}
+.empty{text-align:center;color:var(--muted);padding:26px}
+/* modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(6,15,30,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 16px;z-index:60;overflow-y:auto}
+.modal{background:var(--card);border-radius:14px;padding:22px;width:100%;max-width:560px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.modal label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin:12px 0 0}
+.modal input:not([type=checkbox]),.modal select,.modal textarea{width:100%;margin-top:5px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.check{display:flex!important;align-items:center;gap:8px;font-size:.8rem}
+.check input{width:auto}
+.form-actions{display:flex;gap:10px;margin-top:18px}
+.x{border:0;background:none;font-size:1.4rem;color:var(--muted);line-height:1}
+@media(max-width:640px){.row2,.row3{grid-template-columns:1fr}.wrap{padding:14px}.ph-actions input[type=search]{min-width:0;flex:1}.bar-row{grid-template-columns:70px 1fr 34px}}
+</style></head><body>
+<div id="admin-login" class="login-wrap" hidden><section class="login-card"><img src="assets/images/logo.jpg" alt="Samma Skyline Developments logo" class="login-logo"><p class="eyebrow">SECURE WORKSPACE</p><h1>Admin sign in</h1><p class="muted">Authorised team members only.</p><div id="login-alert" class="alert" hidden></div><form id="login-form"><label>Password<input id="login-password" type="password" required autocomplete="current-password"></label><button class="btn gold" id="login-submit" type="submit" style="width:100%;margin-top:18px">Sign in</button></form><p class="note">Sessions expire after 8 hours. Sign-in attempts are rate-limited and verified server-side.</p></section></div>
+<div id="admin-app" hidden>
+<header class="topbar"><div class="tb-brand"><img src="assets/images/logo.jpg" alt=""><span><b>SAMMA SKYLINE</b><small>ADMIN WORKSPACE</small></span></div><div class="tb-actions"><a class="tbtn" href="index.html" target="_blank" rel="noopener">View site ↗</a><button class="tbtn" id="export-btn" type="button">Export backup</button><button class="tbtn danger" id="logout-btn" type="button">Sign out</button></div></header>
+<div class="notice"><b>Local workspace:</b> changes are stored in this browser until the Supabase backend is connected. Use <b>Export backup</b> after edits and <b>Import</b> to restore or move data.</div>
+<main class="wrap">
+<section class="kpis" id="kpi-grid" aria-label="Key metrics"></section>
+<section class="grid-2">
+<div class="panel"><div class="ph"><h2>Listings by city</h2></div><div id="chart-city"></div></div>
+<div class="panel"><div class="ph"><h2>Portfolio mix</h2><span class="pill" id="mix-total"></span></div><h3>Status</h3><div id="chart-status" class="stackbar" style="margin:10px 0 8px"></div><div id="legend-status" class="legend"></div><h3 style="margin-top:18px">Sale price bands (KES)</h3><div id="chart-price" style="margin-top:10px"></div></div>
+<div class="panel"><div class="ph"><h2>Enquiries — last 7 days</h2><span class="pill" id="enq-pill"></span></div><div id="chart-enq"></div></div>
+<div class="panel"><div class="ph"><h2>Next actions</h2></div><div id="actions-list"></div></div>
+</section>
+<section class="panel wide"><div class="ph"><div><p class="eyebrow">INVENTORY</p><h2>Manage properties</h2></div><div class="ph-actions"><input id="prop-search" type="search" placeholder="Search title or location…" aria-label="Search properties"><button class="btn gold" id="new-property" type="button">+ Add property</button><label class="tbtn file" style="color:var(--navy);border-color:var(--line)">Import<input id="import-file" type="file" accept="application/json" hidden></label></div></div><div class="table-wrap"><table><thead><tr><th>Listing</th><th>Type</th><th>Status</th><th>Price</th><th>Featured</th><th>Actions</th></tr></thead><tbody id="admin-properties"></tbody></table></div></section>
+<section class="panel wide"><div class="ph"><div><p class="eyebrow">CUSTOMER RELATIONS</p><h2>Reviews &amp; complaints</h2></div><span class="pill" id="rev-pill"></span></div><div class="table-wrap tall"><table><thead><tr><th>Customer</th><th>Feedback</th><th>Rating</th><th>Status</th><th>Actions</th></tr></thead><tbody id="admin-reviews"></tbody></table></div>
+<form id="review-moderation-form" class="modal" hidden style="margin-top:14px;max-width:100%"><input type="hidden" name="id"><label>Company response<textarea name="response" rows="3" maxlength="2000"></textarea></label><div class="row2"><label>Moderation<select name="status"><option>Pending</option><option>Approved</option><option>Rejected</option></select></label><label>Complaint<select name="complaintStatus"><option>Open</option><option>In progress</option><option>Resolved</option><option>Closed</option></select></label></div><label class="check"><input type="checkbox" name="verified"> Mark as verified (only after internal confirmation)</label><div class="form-actions"><button class="btn gold" type="submit">Save moderation</button><button class="btn ghost" type="button" id="cancel-review-moderation">Cancel</button></div></form></section>
+</main></div>
+<div class="modal-backdrop" id="prop-modal" hidden><form id="property-form" class="modal"><input type="hidden" name="id"><div class="ph" style="margin-bottom:4px"><h2 id="form-title">Add property</h2><button type="button" class="x" id="close-x" aria-label="Close">×</button></div><div class="row2"><label>Title<input name="title" required></label><label>Location<input name="location" required></label></div><div class="row2"><label>City<input name="city" placeholder="e.g. Juja"></label><label>Type<select name="type"><option>Residential</option><option>Commercial</option><option>Land</option></select></label></div><div class="row2"><label>Status<select name="status"><option>For Sale</option><option>For Rent</option></select></label><label>Price / guide<input name="price" placeholder="e.g. KES 8,500,000"></label></div><div class="row3"><label>Beds<input name="beds" type="number" min="0"></label><label>Baths<input name="baths" type="number" min="0"></label><label>Size<input name="size" placeholder="e.g. 500 sqm"></label></div><label>Main image URL<input name="image" placeholder="https://… or assets/images/houses/…"></label><label>Extra image URLs (comma separated)<input name="images-extra" placeholder="https://…, https://…"></label><label class="check"><input type="checkbox" name="featured"> Featured listing</label><label>Description<textarea name="description" rows="3"></textarea></label><div class="form-actions"><button class="btn gold" type="submit">Save property</button><button class="btn ghost" type="button" id="cancel-property">Cancel</button></div></form></div>
+<script src="assets/js/app.js"></script><script src="assets/js/admin-auth.js"></script><script src="assets/js/admin-dashboard.js"></script></body></html>
