@@ -7,8 +7,8 @@
   appear on property pages. Use international format, digits only.
 */
 window.SAMMA_CONFIG = {
-  supabaseUrl: "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE",
-  supabaseAnonKey: "PASTE_YOUR_SUPABASE_ANON_PUBLIC_KEY_HERE",
+  supabaseUrl: "https://qxqqutcthmzmzcjohwjy.supabase.co",
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF4cXF1dGN0aG16bXpjam9od2p5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwOTY4MTMsImV4cCI6MjExMTY3MjgxM30.bcwXrnO54HCpqP0DuXv4XSVrNMAdsUZaa95Hfjz7urY",
   whatsappNumber: "",
   phoneNumber: ""
 };
