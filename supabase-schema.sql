@@ -1,3 +1,6 @@
+-- NOTE: the live Supabase project (ref qxqqutcthmzmzcjohwjy) uses an app-shaped schema
+-- (properties: title/location/city/type/status/price text/beds/baths/size/image/images jsonb/featured/badge; enquiries: name/phone/email/kind/location/message/handled).
+-- This file documents the original staff-role design and is superseded for the live project; do not re-run it there.
 -- SAMMA SKYLINE DEVELOPMENTS — Supabase PostgreSQL schema
 -- Run in Supabase SQL Editor after creating a new project.
 create extension if not exists pgcrypto;

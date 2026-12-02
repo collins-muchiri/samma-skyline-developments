@@ -87,10 +87,62 @@ if(t.hasAttribute("data-rev-delete")){if(confirm("Permanently delete this feedba
 var r=R.find(function(x){return x.id===id});if(!r)return;rform.elements.id.value=r.id;rform.elements.response.value=r.response||"";rform.elements.status.value=r.status||"Pending";rform.elements.complaintStatus.value=r.complaintStatus||"Open";rform.elements.verified.checked=!!r.verified;rform.hidden=false;rform.scrollIntoView({behavior:"smooth"})});
 rform.addEventListener("submit",function(e){e.preventDefault();var d=Object.fromEntries(new FormData(rform).entries());var R=reviews(),i=R.findIndex(function(r){return r.id===d.id});if(i<0)return;R[i]=Object.assign({},R[i],{response:d.response.trim(),status:d.status,complaintStatus:d.complaintStatus,verified:rform.elements.verified.checked});writeLS(REV,R);rform.hidden=true;renderReviews();toast("Moderation saved")});
 $("cancel-review-moderation").addEventListener("click",function(){rform.hidden=true});
+/* ---- workspace status ---- */
+var NOTICE=$("workspace-notice");
+var LOCAL_MSG='<b>Local workspace:</b> changes are stored in this browser until the Supabase backend is connected. Use <b>Export backup</b> after edits and <b>Import</b> to restore or move data.';
+function setNotice(html){if(NOTICE)NOTICE.innerHTML=html}
+async function syncApi(payload){var t=SammaAuth.token();var r=await fetch("/api/admin-sync",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({token:t},payload))});return {ok:r.ok,status:r.status,data:await r.json().catch(function(){return{}})}}
+async function checkBackend(){
+  if(!window.SammaBackend||!SammaBackend.configured||!SammaBackend.client){setNotice(LOCAL_MSG);return}
+  setNotice('<b>Connecting to Supabase…</b> verifying database access.');
+  try{var res=await SammaBackend.client.from("properties").select("id",{count:"exact",head:true});
+  if(res.error)throw res.error;
+  setNotice('<b>Supabase connected.</b> Listings and enquiries sync with the live database. Local data is kept as a backup. <button type="button" class="tbtn" style="color:var(--navy);border-color:var(--line)" id="sync-btn">Sync local additions</button>');
+  var sb=$("sync-btn");if(sb)sb.addEventListener("click",function(){syncToSupabase()});
+  }catch(e){setNotice('<b>Connection error:</b> Supabase is configured but not reachable ('+esc(e.message||"unknown")+') — changes stay in this browser.<br>'+LOCAL_MSG)}
+}
+/* ---- sync local additions to Supabase ---- */
+function pkey(p){return String(p.title||"").trim().toLowerCase()+"|"+String(p.location||"").trim().toLowerCase()}
+function ekey(e){return String(e.name||"").trim().toLowerCase()+"|"+String(e.phone||"").trim()+"|"+String(e.message||"").trim().toLowerCase()}
+function stripLocal(o){var c=Object.assign({},o);["id","createdAt","updatedAt","dbId"].forEach(function(k){delete c[k]});return c}
+var syncing=false;
+async function syncToSupabase(){
+  if(syncing)return;syncing=true;toast("Syncing workspace to Supabase…");
+  try{
+    var srv=await syncApi({action:"pull"});
+    if(!srv.ok)throw new Error(srv.data.error||"Server sync unavailable (HTTP "+srv.status+").");
+    var dbP={},dbE={};(srv.data.properties||[]).forEach(function(p){dbP[pkey(p)]=p});(srv.data.enquiries||[]).forEach(function(e){dbE[ekey(e)]=e});
+    var newP=getProperties().filter(function(p){return p.title&&!p.dbId&&!dbP[pkey(p)]}).map(stripLocal);
+    var newE=enqs().filter(function(e){return e.name&&!e.dbId&&!dbE[ekey(e)]}).map(stripLocal);
+    if(!newP.length&&!newE.length){toast("Workspace already in sync — nothing new to push");return}
+    var srv2=await syncApi({action:"push",properties:newP,enquiries:newE});
+    if(!srv2.ok)throw new Error(srv2.data.error||"Push failed (HTTP "+srv2.status+").");
+    var iP=srv2.data.insertedProperties||[],iE=srv2.data.insertedEnquiries||[];
+    if(iP.length){var P=getProperties(),u=0;P.forEach(function(p){if(!p.dbId&&!dbP[pkey(p)]&&iP[u]){p.dbId=iP[u].id;u++}});saveProperties(P)}
+    if(iE.length){var E=enqs(),u2=0;E.forEach(function(e){if(!e.dbId&&!dbE[ekey(e)]&&iE[u2]){e.dbId=iE[u2].id;u2++}});writeLS(ENQ,E)}
+    toast("Pushed "+iP.length+" listing(s) and "+iE.length+" enquiry(ies) to Supabase. Local copies kept as backup.");renderAll();
+  }catch(e){toast("Sync failed: "+(e.message||e))}
+  syncing=false;
+}
 /* ---- backup / restore ---- */
-$("export-btn").addEventListener("click",function(){var data={exported:new Date().toISOString(),properties:getProperties(),enquiries:enqs(),reviews:reviews()};var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="samma-admin-backup-"+dayKey(Date.now()).replace(/-/g,"")+".json";a.click();URL.revokeObjectURL(a.href);toast("Backup downloaded")});
-$("import-file").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(Array.isArray(d.properties))saveProperties(d.properties);if(Array.isArray(d.enquiries))writeLS(ENQ,d.enquiries);if(Array.isArray(d.reviews))writeLS(REV,d.reviews);toast("Import complete");renderAll()}catch(err){toast("Invalid backup file")}};r.readAsText(f);e.target.value=""});
+var BACKUP_APP="samma-skyline-admin",BACKUP_VERSION=2;
+function validProps(a){return Array.isArray(a)&&a.every(function(x){return x&&typeof x==="object"&&typeof x.title==="string"&&x.title.trim()!==""})}
+function validEnqs(a){return Array.isArray(a)&&a.every(function(x){return x&&typeof x==="object"&&typeof x.name==="string"&&typeof x.message==="string"})}
+function validRevs(a){return Array.isArray(a)&&a.every(function(x){return x&&typeof x==="object"&&typeof x.name==="string"})}
+$("export-btn").addEventListener("click",function(){var data={app:BACKUP_APP,version:BACKUP_VERSION,exported:new Date().toISOString(),properties:getProperties(),enquiries:enqs(),reviews:reviews()};var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="samma-admin-backup-"+dayKey(Date.now()).replace(/-/g,"")+".json";a.click();URL.revokeObjectURL(a.href);toast("Backup downloaded")});
+$("import-file").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{
+  var d=JSON.parse(r.result);
+  if(!d||typeof d!=="object"||Array.isArray(d)){toast("Invalid backup: expected a JSON object");return}
+  if(d.app&&d.app!==BACKUP_APP){toast("Invalid backup: not a Samma Skyline workspace file");return}
+  var P=d.properties,E=d.enquiries,R=d.reviews;
+  if(!Array.isArray(P)&&!Array.isArray(E)&&!Array.isArray(R)){toast("Invalid backup: no properties, enquiries or reviews found");return}
+  if(!validProps(P||[])){toast("Import rejected: malformed properties array — nothing was overwritten");return}
+  if(!validEnqs(E||[])){toast("Import rejected: malformed enquiries array — nothing was overwritten");return}
+  if(!validRevs(R||[])){toast("Import rejected: malformed reviews array — nothing was overwritten");return}
+  if(Array.isArray(P))saveProperties(P);if(Array.isArray(E))writeLS(ENQ,E);if(Array.isArray(R))writeLS(REV,R);
+  toast("Import complete");renderAll()
+}catch(err){toast("Invalid backup file: not valid JSON")}};r.readAsText(f);e.target.value=""});
 /* ---- boot ---- */
-function renderAll(){ensureIds();renderKpis();renderCharts();renderActions();renderProps();renderReviews()}
+function renderAll(){ensureIds();renderKpis();renderCharts();renderActions();renderProps();renderReviews();checkBackend()}
 (async function(){try{if(await SammaAuth.verify())showApp();else showLogin()}catch(e){showLogin()}})();
 })();
