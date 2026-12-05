@@ -102,22 +102,70 @@ tbody tr:hover{background:#fafbfd}
 .form-actions{display:flex;gap:10px;margin-top:18px}
 .x{border:0;background:none;font-size:1.4rem;color:var(--muted);line-height:1}
 @media(max-width:640px){.row2,.row3{grid-template-columns:1fr}.wrap{padding:14px}.ph-actions input[type=search]{min-width:0;flex:1}.bar-row{grid-template-columns:70px 1fr 34px}}
+
+/* Admin workspace: Times New Roman and clearer dashboard hierarchy */
+body,body *{font-family:"Times New Roman",Times,serif!important}
+.topbar{box-shadow:0 8px 22px rgba(7,24,46,.16)}
+.admin-quick-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.admin-quick-links a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.2);border-radius:7px;padding:7px 10px;font-size:.8rem}
+.admin-quick-links a:hover,.admin-quick-links a:focus-visible{background:rgba(255,255,255,.12);outline-color:var(--gold2)}
+.dashboard-intro{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 18px;flex-wrap:wrap}
+.dashboard-intro h1{color:var(--navy);font-size:1.8rem}
+.dashboard-intro p{margin:6px 0 0;color:var(--muted)}
+.visitor-summary{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.visitor-value{color:var(--navy);font-size:2.3rem;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}
+.visitor-caption{color:var(--muted);font-size:.8rem;margin-top:5px}
+.visitor-status{color:var(--muted);font-size:.8rem;margin-top:6px}
+.admin-video-layout{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:18px;align-items:start}
+.admin-video-form{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fbfcfe}
+.admin-video-form label{display:block;margin:10px 0 0;color:var(--muted);font-size:.8rem;font-weight:600}
+.admin-video-form input:not([type=checkbox]),.admin-video-form textarea,.admin-video-form select{width:100%;margin-top:5px;padding:10px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.admin-video-form textarea{resize:vertical}
+.admin-video-table{min-width:520px}
+.admin-video-table td{vertical-align:top}
+.admin-video-table .video-title{color:var(--navy);font-weight:700}
+.admin-video-status{display:inline-block;padding:3px 8px;border-radius:999px;background:#eef2f8;color:var(--muted);font-size:.72rem;font-weight:700}
+.admin-video-status.published{background:#eaf5ec;color:var(--ok)}
+.admin-video-note{min-height:1.2em;color:var(--muted);font-size:.78rem;margin:10px 0 0}
+.admin-video-form .form-actions{flex-wrap:wrap}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:860px){.admin-quick-links{order:3;width:100%;overflow-x:auto;padding-top:6px}.topbar{position:sticky}.admin-video-layout{grid-template-columns:1fr}}
+
 </style></head><body>
 <div id="admin-login" class="login-wrap" hidden><section class="login-card"><img src="assets/images/logo.jpg" alt="Samma Skyline Developments logo" class="login-logo"><p class="eyebrow">SECURE WORKSPACE</p><h1>Admin sign in</h1><p class="muted">Authorised team members only.</p><div id="login-alert" class="alert" hidden></div><form id="login-form"><label>Password<input id="login-password" type="password" required autocomplete="current-password"></label><button class="btn gold" id="login-submit" type="submit" style="width:100%;margin-top:18px">Sign in</button></form><p class="note">Sessions expire after 8 hours. Sign-in attempts are rate-limited and verified server-side.</p></section></div>
 <div id="admin-app" hidden>
-<header class="topbar"><div class="tb-brand"><img src="assets/images/logo.jpg" alt=""><span><b>SAMMA SKYLINE</b><small>ADMIN WORKSPACE</small></span></div><div class="tb-actions"><a class="tbtn" href="index.html" target="_blank" rel="noopener">View site ↗</a><button class="tbtn" id="export-btn" type="button">Export backup</button><button class="tbtn danger" id="logout-btn" type="button">Sign out</button></div></header>
+<header class="topbar"><div class="tb-brand"><img src="assets/images/logo.jpg" alt=""><span><b>SAMMA SKYLINE</b><small>ADMIN WORKSPACE</small></span></div><nav class="admin-quick-links" aria-label="Dashboard sections"><a href="#admin-overview">Overview</a><a href="#admin-properties-section">Listings</a><a href="#admin-reviews-section">Feedback</a><a href="#admin-videos-section">Videos</a></nav><div class="tb-actions"><a class="tbtn" href="index.html" target="_blank" rel="noopener">View site ↗</a><button class="tbtn" id="export-btn" type="button">Export backup</button><button class="tbtn danger" id="logout-btn" type="button">Sign out</button></div></header>
 <div class="notice" id="workspace-notice" role="status" aria-live="polite"><b>Local workspace:</b> changes are stored in this browser until the Supabase backend is connected. Use <b>Export backup</b> after edits and <b>Import</b> to restore or move data.</div>
 <main class="wrap">
+<section class="dashboard-intro" id="admin-overview"><div><p class="eyebrow">CONTROL CENTRE</p><h1>Admin dashboard</h1><p>Manage listings, customer feedback, video publishing and website traffic.</p></div><span class="pill">Samma Skyline Developments</span></section>
 <section class="kpis" id="kpi-grid" aria-label="Key metrics"></section>
-<section class="grid-2">
+<section class="panel wide" id="visitor-analytics"><div class="ph"><div><p class="eyebrow">SITE TRAFFIC</p><h2>Visitor sessions</h2></div><span class="pill">Auto refresh · 30 seconds</span></div><div class="visitor-summary"><div><div id="visitor-count" class="visitor-value" aria-live="polite">Loading…</div><div class="visitor-caption">Total recorded browser-tab sessions across public pages</div><div id="visitor-updated" class="visitor-status">Checking shared counter…</div></div><button class="btn gold" id="visitor-refresh" type="button">Refresh count</button></div></section>
+<section class="grid-2" id="admin-analytics">
 <div class="panel"><div class="ph"><h2>Listings by city</h2></div><div id="chart-city"></div></div>
 <div class="panel"><div class="ph"><h2>Portfolio mix</h2><span class="pill" id="mix-total"></span></div><h3>Status</h3><div id="chart-status" class="stackbar" style="margin:10px 0 8px"></div><div id="legend-status" class="legend"></div><h3 style="margin-top:18px">Sale price bands (KES)</h3><div id="chart-price" style="margin-top:10px"></div></div>
 <div class="panel"><div class="ph"><h2>Enquiries — last 7 days</h2><span class="pill" id="enq-pill"></span></div><div id="chart-enq"></div></div>
 <div class="panel"><div class="ph"><h2>Next actions</h2></div><div id="actions-list"></div></div>
 </section>
-<section class="panel wide"><div class="ph"><div><p class="eyebrow">INVENTORY</p><h2>Manage properties</h2></div><div class="ph-actions"><input id="prop-search" type="search" placeholder="Search title or location…" aria-label="Search properties"><button class="btn gold" id="new-property" type="button">+ Add property</button><label class="tbtn file" style="color:var(--navy);border-color:var(--line)">Import<input id="import-file" type="file" accept="application/json" hidden></label></div></div><div class="table-wrap"><table><thead><tr><th>Listing</th><th>Type</th><th>Status</th><th>Price</th><th>Featured</th><th>Actions</th></tr></thead><tbody id="admin-properties"></tbody></table></div></section>
-<section class="panel wide"><div class="ph"><div><p class="eyebrow">CUSTOMER RELATIONS</p><h2>Reviews &amp; complaints</h2></div><span class="pill" id="rev-pill"></span></div><div class="table-wrap tall"><table><thead><tr><th>Customer</th><th>Feedback</th><th>Rating</th><th>Status</th><th>Actions</th></tr></thead><tbody id="admin-reviews"></tbody></table></div>
+<section class="panel wide" id="admin-properties-section"><div class="ph"><div><p class="eyebrow">INVENTORY</p><h2>Manage properties</h2></div><div class="ph-actions"><input id="prop-search" type="search" placeholder="Search title or location…" aria-label="Search properties"><button class="btn gold" id="new-property" type="button">+ Add property</button><label class="tbtn file" style="color:var(--navy);border-color:var(--line)">Import<input id="import-file" type="file" accept="application/json" hidden></label></div></div><div class="table-wrap"><table><thead><tr><th>Listing</th><th>Type</th><th>Status</th><th>Price</th><th>Featured</th><th>Actions</th></tr></thead><tbody id="admin-properties"></tbody></table></div></section>
+<section class="panel wide" id="admin-reviews-section"><div class="ph"><div><p class="eyebrow">CUSTOMER RELATIONS</p><h2>Reviews &amp; complaints</h2></div><span class="pill" id="rev-pill"></span></div><div class="table-wrap tall"><table><thead><tr><th>Customer</th><th>Feedback</th><th>Rating</th><th>Status</th><th>Actions</th></tr></thead><tbody id="admin-reviews"></tbody></table></div>
 <form id="review-moderation-form" class="modal" hidden style="margin-top:14px;max-width:100%"><input type="hidden" name="id"><label>Company response<textarea name="response" rows="3" maxlength="2000"></textarea></label><div class="row2"><label>Moderation<select name="status"><option>Pending</option><option>Approved</option><option>Rejected</option></select></label><label>Complaint<select name="complaintStatus"><option>Open</option><option>In progress</option><option>Resolved</option><option>Closed</option></select></label></div><label class="check"><input type="checkbox" name="verified"> Mark as verified (only after internal confirmation)</label><div class="form-actions"><button class="btn gold" type="submit">Save moderation</button><button class="btn ghost" type="button" id="cancel-review-moderation">Cancel</button></div></form></section>
+
+<section class="panel wide" id="admin-videos-section">
+<div class="ph"><div><p class="eyebrow">YOUTUBE CONTENT</p><h2>Video library</h2><p class="muted">Add official YouTube videos, organise them by category and publish them to the public video page.</p></div><span class="pill" id="admin-video-count">Loading library…</span></div>
+<div class="admin-video-layout">
+<form id="admin-video-form" class="admin-video-form"><input type="hidden" name="id"><h3 id="admin-video-form-title">Add a video</h3>
+<label>Video title<input name="title" required maxlength="120" placeholder="e.g. Samma Skyline company introduction"></label>
+<label>YouTube URL or video ID<input name="youtubeUrl" required maxlength="300" placeholder="https://www.youtube.com/watch?v=..."></label>
+<label>Category<select name="category"><option>Company updates</option><option>Property insights</option><option>Developments</option><option>Investment</option><option>Guides</option></select></label>
+<label>Description<textarea name="description" rows="3" maxlength="500" placeholder="Briefly describe this video"></textarea></label>
+<label>Display order<input name="sortOrder" type="number" min="0" max="999" value="0"></label>
+<label class="check"><input type="checkbox" name="published" checked> Publish on the public video page</label>
+<div class="form-actions"><button class="btn gold" type="submit">Save video</button><button class="btn ghost" id="admin-video-reset" type="button">Clear form</button></div>
+<p id="admin-video-note" class="admin-video-note" role="status" aria-live="polite">Videos are centrally stored after the Supabase migration and server environment are configured.</p>
+</form>
+<div class="table-wrap"><table class="admin-video-table"><thead><tr><th>Video</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead><tbody id="admin-video-rows"><tr><td colspan="4" class="empty">Loading videos…</td></tr></tbody></table></div>
+</div></section>
+
 </main></div>
 <div class="modal-backdrop" id="prop-modal" hidden><form id="property-form" class="modal"><input type="hidden" name="id"><div class="ph" style="margin-bottom:4px"><h2 id="form-title">Add property</h2><button type="button" class="x" id="close-x" aria-label="Close">×</button></div><div class="row2"><label>Title<input name="title" required></label><label>Location<input name="location" required></label></div><div class="row2"><label>City<input name="city" placeholder="e.g. Juja"></label><label>Type<select name="type"><option>Residential</option><option>Commercial</option><option>Land</option></select></label></div><div class="row2"><label>Status<select name="status"><option>For Sale</option><option>For Rent</option></select></label><label>Price / guide<input name="price" placeholder="e.g. KES 8,500,000"></label></div><div class="row3"><label>Beds<input name="beds" type="number" min="0"></label><label>Baths<input name="baths" type="number" min="0"></label><label>Size<input name="size" placeholder="e.g. 500 sqm"></label></div><label>Main image URL<input name="image" placeholder="https://… or assets/images/houses/…"></label><label>Extra image URLs (comma separated)<input name="images-extra" placeholder="https://…, https://…"></label><label class="check"><input type="checkbox" name="featured"> Featured listing</label><label>Description<textarea name="description" rows="3"></textarea></label><div class="form-actions"><button class="btn gold" type="submit">Save property</button><button class="btn ghost" type="button" id="cancel-property">Cancel</button></div></form></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/js/supabase-config.js"></script><script src="assets/js/sample-properties.js"></script><script src="assets/js/app.js"></script><script src="assets/js/backend.js"></script><script src="assets/js/admin-auth.js"></script><script src="assets/js/admin-dashboard.js"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/js/supabase-config.js"></script><script src="assets/js/sample-properties.js"></script><script src="assets/js/app.js"></script><script src="assets/js/backend.js"></script><script src="assets/js/admin-auth.js"></script><script src="assets/js/admin-dashboard.js"></script><script src="assets/js/admin-videos.js"></script></body></html>
