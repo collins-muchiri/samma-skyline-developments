@@ -77,3 +77,21 @@ const cd=document.querySelector(".contact-details");const waTop=waLink();if(cd&&
 function renderFeatured(){const track=document.getElementById("featured-track");if(!track)return;const items=getProperties().filter(p=>p.featured);track.innerHTML=(items.length?items:getProperties().slice(0,6)).map(propertyCard).join("")}
 (function(){const track=document.getElementById("featured-track");if(!track)return;renderFeatured();const step=()=>((track.querySelector(".property-card")?.getBoundingClientRect().width||300)+20);const prev=document.getElementById("feat-prev"),next=document.getElementById("feat-next");if(prev)prev.addEventListener("click",()=>track.scrollBy({left:-step(),behavior:"smooth"}));if(next)next.addEventListener("click",()=>track.scrollBy({left:step(),behavior:"smooth"}))})();
 (async()=>{try{if(window.SammaBackend?.client){const data=await window.SammaBackend.listProperties();if(Array.isArray(data)&&data.length){saveProperties(data);buildCityChips();buildTypeTabs();shownCount=PAGE_SIZE;renderProperties();renderFeatured();renderCompareBar()}}}catch(e){console.warn("Property sync skipped:",e.message||e)}})();
+
+
+/* Site-wide quick navigation and privacy-conscious visitor-session counting. */
+(function initSiteEnhancements(){
+ if(!document.querySelector(".site-header")||document.getElementById("admin-app"))return;
+ if(!document.querySelector(".bottom-nav")){
+  const items=[{href:"index.html",label:"Home",icon:"⌂"},{href:"properties.html",label:"Properties",icon:"◇"},{href:"videos.html",label:"Videos",icon:"▶"},{href:"contact.html",label:"Contact",icon:"✉"},{href:"admin.html",label:"Admin",icon:"⚙"}];
+  const nav=document.createElement("nav");nav.className="bottom-nav";nav.setAttribute("aria-label","Quick navigation");
+  const inner=document.createElement("div");inner.className="bottom-nav-inner";
+  const current=(location.pathname.split("/").pop()||"index.html").toLowerCase();
+  items.forEach(item=>{const link=document.createElement("a");link.href=item.href;if(current===item.href){link.classList.add("active");link.setAttribute("aria-current","page")}
+   const icon=document.createElement("span");icon.className="bottom-nav-icon";icon.setAttribute("aria-hidden","true");icon.textContent=item.icon;
+   const label=document.createElement("span");label.textContent=item.label;link.append(icon,label);inner.appendChild(link)});
+  nav.appendChild(inner);document.body.appendChild(nav);
+ }
+ document.body.classList.add("has-bottom-nav");
+ try{const key="sammaSkylineVisitCounted";if(!sessionStorage.getItem(key)){sessionStorage.setItem(key,"1");fetch("/api/visitor-count",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"track"}),keepalive:true}).catch(()=>{})}}catch(error){}
+})();

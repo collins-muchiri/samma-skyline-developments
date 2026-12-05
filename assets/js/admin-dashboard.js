@@ -9,7 +9,8 @@ function money(n){var v=parseFloat(String(n||"").replace(/[^0-9.]/g,""));return 
 function fmtK(v){return v>=1e6?(v/1e6).toFixed(1)+"M":v>=1e3?Math.round(v/1e3)+"K":String(Math.round(v))}
 function dayKey(d){return new Date(d).toISOString().slice(0,10)}
 var loginView=$("admin-login"),app=$("admin-app");
-function showApp(){loginView.hidden=true;app.hidden=false;renderAll()}
+var visitorTimer=null;
+function showApp(){loginView.hidden=true;app.hidden=false;renderAll();loadVisitorCount();if(!visitorTimer)visitorTimer=setInterval(loadVisitorCount,30000);window.dispatchEvent(new Event("samma-admin-ready"))}
 function showLogin(){loginView.hidden=false;app.hidden=true;if(new URLSearchParams(location.search).get("signin"))$("login-password").focus()}
 $("login-form").addEventListener("submit",function(e){e.preventDefault();var a=$("login-alert");a.hidden=true;var b=$("login-submit");b.disabled=true;SammaAuth.login($("login-password").value).then(showApp).catch(function(err){a.textContent=err.message;a.hidden=false}).finally(function(){b.disabled=false;$("login-password").value=""})});
 $("logout-btn").addEventListener("click",function(){SammaAuth.logout()});
@@ -142,6 +143,21 @@ $("import-file").addEventListener("change",function(e){var f=e.target.files[0];i
   if(Array.isArray(P))saveProperties(P);if(Array.isArray(E))writeLS(ENQ,E);if(Array.isArray(R))writeLS(REV,R);
   toast("Import complete");renderAll()
 }catch(err){toast("Invalid backup file: not valid JSON")}};r.readAsText(f);e.target.value=""});
+
+/* Shared visitor-session counter */
+async function loadVisitorCount(){
+ var value=$("visitor-count"),updated=$("visitor-updated");if(!value)return;
+ value.textContent="Refreshing…";
+ try{
+  var response=await fetch("/api/visitor-count",{cache:"no-store"});
+  var data=await response.json().catch(function(){return{}});
+  if(!response.ok)throw new Error(data.error||"Visitor counter unavailable (HTTP "+response.status+").");
+  value.textContent=new Intl.NumberFormat().format(Number(data.total_visits||0));
+  updated.textContent="Last updated "+(data.updated_at?new Date(data.updated_at).toLocaleString():"just now");
+ }catch(error){value.textContent="Unavailable";updated.textContent=error.message||"Could not load the visitor counter."}
+}
+var refreshVisitors=$("visitor-refresh");if(refreshVisitors)refreshVisitors.addEventListener("click",loadVisitorCount);
+
 /* ---- boot ---- */
 function renderAll(){ensureIds();renderKpis();renderCharts();renderActions();renderProps();renderReviews();checkBackend()}
 (async function(){try{if(await SammaAuth.verify())showApp();else showLogin()}catch(e){showLogin()}})();
