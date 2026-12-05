@@ -123,3 +123,7 @@ body { padding-bottom: 76px; }
 @media(max-width:850px){.video-library-shell{grid-template-columns:1fr}.video-grid{max-height:none}}
 @media(max-width:760px){body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.bottom-nav{min-height:68px;padding-left:4px;padding-right:4px}.bottom-nav a{font-size:11px}.bottom-nav-icon{font-size:18px}.home-video-inner{grid-template-columns:1fr;gap:18px}.home-video-inner h2{font-size:28px}.home-video-art{min-height:160px}.video-player-panel,.video-library-panel{padding:12px}.video-card{grid-template-columns:104px minmax(0,1fr)}.video-card img{width:104px}}
 @media(prefers-reduced-motion:reduce){.bottom-nav a{transition:none}}
+
+/* Keep pre-existing floating controls clear of the persistent bottom navigation. */
+.has-bottom-nav .compare-bar { bottom:84px; z-index:101; }
+.has-bottom-nav .toast { bottom:84px; z-index:110; }

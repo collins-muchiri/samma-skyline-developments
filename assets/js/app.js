@@ -92,5 +92,6 @@ function renderFeatured(){const track=document.getElementById("featured-track");
    const label=document.createElement("span");label.textContent=item.label;link.append(icon,label);inner.appendChild(link)});
   nav.appendChild(inner);document.body.appendChild(nav);
  }
+ document.body.classList.add("has-bottom-nav");
  try{const key="sammaSkylineVisitCounted";if(!sessionStorage.getItem(key)){sessionStorage.setItem(key,"1");fetch("/api/visitor-count",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"track"}),keepalive:true}).catch(()=>{})}}catch(error){}
 })();
