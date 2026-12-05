@@ -60,7 +60,7 @@ HTML, CSS and vanilla JavaScript. No frontend framework has been introduced.
 - Desktop hero headings 52–60px; mobile 36–42px.
 - Page headings 40–46px desktop / 30–36px mobile; section headings 32–36px desktop / 26–30px mobile.
 - Body 17–18px desktop / 16–17px mobile; controls and buttons at least 16px with 46–48px minimum control height.
-- Playfair Display headings, DM Sans body, high-contrast focus states, keyboard focus visibility and reduced-motion support.
+- Times New Roman throughout the public website and admin workspace, high-contrast focus states, keyboard focus visibility and reduced-motion support.
 
 ## Remaining production dependencies
 - Configure Supabase URL and anon/publishable key; test authenticated roles and RLS using separate anon, staff and admin accounts.

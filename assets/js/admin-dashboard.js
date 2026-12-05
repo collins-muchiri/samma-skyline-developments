@@ -10,7 +10,7 @@ function fmtK(v){return v>=1e6?(v/1e6).toFixed(1)+"M":v>=1e3?Math.round(v/1e3)+"
 function dayKey(d){return new Date(d).toISOString().slice(0,10)}
 var loginView=$("admin-login"),app=$("admin-app");
 var visitorTimer=null;
-function showApp(){loginView.hidden=true;app.hidden=false;renderAll();loadVisitorCount();if(!visitorTimer)visitorTimer=setInterval(loadVisitorCount,30000)}
+function showApp(){loginView.hidden=true;app.hidden=false;renderAll();loadVisitorCount();if(!visitorTimer)visitorTimer=setInterval(loadVisitorCount,30000);window.dispatchEvent(new Event("samma-admin-ready"))}
 function showLogin(){loginView.hidden=false;app.hidden=true;if(new URLSearchParams(location.search).get("signin"))$("login-password").focus()}
 $("login-form").addEventListener("submit",function(e){e.preventDefault();var a=$("login-alert");a.hidden=true;var b=$("login-submit");b.disabled=true;SammaAuth.login($("login-password").value).then(showApp).catch(function(err){a.textContent=err.message;a.hidden=false}).finally(function(){b.disabled=false;$("login-password").value=""})});
 $("logout-btn").addEventListener("click",function(){SammaAuth.logout()});
