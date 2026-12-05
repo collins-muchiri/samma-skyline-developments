@@ -73,7 +73,7 @@ HTML, CSS and vanilla JavaScript. No frontend framework has been introduced.
 
 ## Recent website enhancements
 
-- A dedicated [Video Library](videos.html) page plays YouTube videos using YouTube's privacy-enhanced embed host. Administrators can add, edit, order and publish official videos from the admin workspace.
+- A dedicated [Video Library](videos.html) page plays YouTube videos using YouTube's privacy-enhanced embed host. The owner-supplied featured Short is highlighted on the homepage and preloaded in the library; administrators can add, edit, order and publish additional official videos from the admin workspace.
 - A persistent quick-navigation bar links to Home, Properties, Videos, Contact and Admin on public pages.
 - The website and admin workspace use Times New Roman throughout.
 - The admin dashboard includes a shared visitor-session counter, refreshed every 30 seconds, plus clearer section navigation and a dedicated video-management workspace.

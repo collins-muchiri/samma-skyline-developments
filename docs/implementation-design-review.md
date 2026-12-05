@@ -56,7 +56,7 @@ The team reviewed the HTML/CSS/JavaScript structure, public navigation, protecte
 1. Apply `supabase-visitor-videos.sql` after the existing base schema.
 2. Configure Vercel server-side variables `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE`, `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET`.
 3. Redeploy Vercel after environment-variable changes.
-4. Add official company videos from the admin workspace. No unrelated or fabricated company video is pre-populated.
+4. The owner-supplied featured YouTube Short is preloaded in the homepage video promotion and public library. Additional official company videos can be added from the admin workspace. No unrelated or fabricated company video is pre-populated.
 5. Visitor totals refresh every 30 seconds. This is a session estimate, not unique users or audited traffic.
 6. Until database migration and environment variables are active, the site shows a setup/unavailable state rather than invented totals or video records.
 

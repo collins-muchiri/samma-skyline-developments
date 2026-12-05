@@ -125,3 +125,14 @@ body, body * { font-family: "Times New Roman", Times, serif !important; }
 @media(prefers-reduced-motion:reduce){.bottom-nav a{transition:none}}
 
 /* The quick navigation is part of the footer flow, not a fixed overlay. */
+
+
+/* Featured vertical YouTube Short on the homepage and in the video player. */
+.home-video-short { display:block; position:relative; width:min(100%,340px); min-height:0; aspect-ratio:9/16; margin-inline:auto; overflow:hidden; border-radius:14px; background:#07182e; text-decoration:none; }
+.home-video-short img { display:block; width:100%; height:100%; object-fit:cover; }
+.home-video-short::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(7,24,46,.08),rgba(7,24,46,.52)); }
+.home-video-short span { position:absolute; z-index:1; left:50%; top:50%; transform:translate(-50%,-50%); }
+.home-video-short small { position:absolute; z-index:1; left:16px; bottom:15px; color:#fff; }
+.home-video-short:focus-visible { outline:3px solid var(--gold); outline-offset:4px; }
+.video-player-stage.is-short { width:min(100%,360px); aspect-ratio:9/16; margin-inline:auto; }
+.video-card-featured { border-color:rgba(201,162,39,.7); }
