@@ -30,8 +30,10 @@ Open `index.html` in a browser, or serve this folder using a local static server
 - White: `#FFFFFF`
 - Typography: Times New Roman throughout the public website and admin workspace
 
-## Supabase — intentionally on hold
-The SQL schema, config placeholder, backend helper and sign-in page are retained for the next integration phase. The public site and admin dashboard have not yet been connected to a live Supabase project. Do not enter a service-role key in browser code. When ready, provide only the Supabase Project URL and publishable/anon key.
+## Supabase integration
+The repository includes the base SQL schema, a browser client configuration using the Supabase publishable/anon key, backend helpers and server-side Vercel API routes. Property, enquiry and review workflows retain their documented prototype/localStorage behaviour unless their separate sync paths are configured.
+
+The visitor-session counter and shared YouTube video library require the additional `supabase-visitor-videos.sql` migration and the server-only Vercel environment variables `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE`. Video management also uses `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET`. Never place a service-role key in browser code, public configuration or Git history.
 
 ## Before public production launch
 1. Confirm the official physical headquarters, public telephone and WhatsApp contact details.
