@@ -90,8 +90,12 @@ function renderFeatured(){const track=document.getElementById("featured-track");
   items.forEach(item=>{const link=document.createElement("a");link.href=item.href;if(current===item.href){link.classList.add("active");link.setAttribute("aria-current","page")}
    const icon=document.createElement("span");icon.className="bottom-nav-icon";icon.setAttribute("aria-hidden","true");icon.textContent=item.icon;
    const label=document.createElement("span");label.textContent=item.label;link.append(icon,label);inner.appendChild(link)});
-  nav.appendChild(inner);document.body.appendChild(nav);
+  nav.appendChild(inner);
+  const footer=document.querySelector(".footer");
+  const footerBottom=footer&&footer.querySelector(".footer-bottom");
+  if(footer&&footerBottom)footer.insertBefore(nav,footerBottom);
+  else if(footer)footer.appendChild(nav);
+  else document.body.appendChild(nav);
  }
- document.body.classList.add("has-bottom-nav");
  try{const key="sammaSkylineVisitCounted";if(!sessionStorage.getItem(key)){sessionStorage.setItem(key,"1");fetch("/api/visitor-count",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"track"}),keepalive:true}).catch(()=>{})}}catch(error){}
 })();
